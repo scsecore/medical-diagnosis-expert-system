@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Diagnosis Expert System — AI Rule-Based Diagnosis</title>
+  <meta name="description" content="An AI-powered rule-based expert system that diagnoses possible diseases based on user-reported symptoms using IF-THEN inference rules." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── Header ──────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header__badge">
+        <span class="dot"></span>
+        AI Expert System
+      </div>
+      <h1 class="header__title">Medical Diagnosis Expert System</h1>
+      <p class="header__subtitle">
+        Select your symptoms below and let the rule-based inference engine
+        analyze possible diagnoses with confidence scoring.
+      </p>
+    </header>
+
+    <!-- ── Symptoms Selection ──────────────────────────────────────── -->
+    <section class="symptoms-panel glass-card" aria-label="Symptom Selection">
+      <div class="section-title">
+        <span class="icon">🔬</span>
+        Select Your Symptoms
+      </div>
+      <div id="symptoms-container">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ── Action Bar ──────────────────────────────────────────────── -->
+    <div class="action-bar">
+      <div class="selected-count" id="selected-count">
+        <strong>0</strong> symptoms selected
+      </div>
+      <div class="btn-group">
+        <button class="btn btn--primary" id="btn-diagnose" disabled>
+          🧠 Diagnose
+        </button>
+        <button class="btn btn--secondary" id="btn-reset">
+          ↺ Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Diagnosis Results ───────────────────────────────────────── -->
+    <section class="results-panel" id="results-panel" aria-label="Diagnosis Results">
+      <!-- Dynamically populated by app.js -->
+    </section>
+
+    <!-- ── Footer / Disclaimer ─────────────────────────────────────── -->
+    <footer class="footer">
+      <p class="footer__disclaimer">
+        <strong>⚠️ Disclaimer:</strong> This system is for <strong>educational purposes only</strong>.
+        It is not a substitute for professional medical advice, diagnosis, or treatment.
+        Always consult a qualified healthcare provider for medical concerns.
+      </p>
+      <p class="footer__credit">
+        Built to demonstrate AI &amp; Expert System concepts · Rule-Based Inference Engine
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- ── Scripts (order matters: KB → Engine → App) ──────────────── -->
+  <script src="knowledge_base.js"></script>
+  <script src="inference_engine.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
